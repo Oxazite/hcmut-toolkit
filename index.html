@@ -41,6 +41,17 @@
       padding: 32px;
     }
     h1 { margin-top: 0; font-size: 1.8rem; }
+    .version-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      vertical-align: middle;
+      margin-left: 8px;
+    }
     .subtitle { color: var(--muted); margin-bottom: 1.5rem; }
     ul { padding-left: 1.25rem; }
     li { margin-bottom: 0.75rem; }
@@ -49,17 +60,17 @@
 </head>
 <body>
   <main>
-    <h1>HCMUT Toolkit</h1>
+    <h1>HCMUT Toolkit <span class="version-badge">v2.0.1</span></h1>
     <p class="subtitle">
-      Chrome Manifest V3 toolkit for HCMUT students: MyBK course registration automation, smart schedule planning, SSO session keep-alive, and BK-LMS UI upgrades.
+      Chrome Manifest V3 toolkit for HCMUT students: MyBK course registration automation, smart schedule planning, SSO session keep-alive, and opt-in BK-LMS UI upgrades.
     </p>
 
     <h2>Key Features</h2>
     <ul>
       <li><strong>MyBK Registration Queue &amp; Nested <code>+ Hoặc</code> Alternatives:</strong> Supports new registration, group switching, cancel-and-register, and course cancellation with staggered retries, configurable concurrency, and symmetric OR-group fallback trees where the first completed alternative skips the rest.</li>
       <li><strong>Smart Schedule Planner &amp; Course Lookup:</strong> Interactive weekly timetable grid with a built-in + additive course dictionary, live MyBK course/group search, week-mask conflict checks, candidate group previews, and one-click queue insertion.</li>
-      <li><strong>BK-LMS Enhancements (<code>lms.hcmut.edu.vn</code>):</strong> Clean CSS-variable dark mode, automatic redirect from homepage to <code>/my/courses.php</code>, optional hiding of the redundant <code>My courses</code> tab, syntax-highlighted question code blocks, silent on-visit CAS login recovery, and opt-in single-page quiz display.</li>
-      <li><strong>Dual Keep-Alive, Lockout-Safe CAS Auto-Login &amp; Privacy:</strong> Optional 4-minute session keep-alive for MyBK and BK-LMS, single-flight CAS SSO sync with optional local credentials and a 1-failure lockout guard, desktop notifications, popout window mode, dark/light dashboard themes, and <strong>zero script injection on <code>mybk.hcmut.edu.vn</code></strong>.</li>
+      <li><strong>Opt-In BK-LMS Enhancements (<code>lms.hcmut.edu.vn</code>):</strong> Clean CSS-variable dark mode, automatic redirect from homepage to <code>/my/courses.php</code>, optional hiding of the redundant <code>My courses</code> tab, syntax-highlighted question code blocks, silent on-visit CAS login recovery, single-page quiz display, and reliable <code>theme_academi</code> message drawer initialization (all 5 toggles default OFF).</li>
+      <li><strong>Dual Keep-Alive, Lockout-Safe CAS Auto-Login &amp; Privacy:</strong> Optional 4-minute session keep-alive for MyBK (<code>dangKyMonHocForm.action</code>) and BK-LMS, single-flight CAS SSO sync with optional local credentials and a 1-failure lockout guard, desktop notifications, popout window mode, smooth dark/light dashboard themes, and <strong>zero script injection on <code>mybk.hcmut.edu.vn</code></strong>.</li>
     </ul>
 
     <p>
