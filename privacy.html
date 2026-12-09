@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — HCMUT Toolkit</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #38bdf8;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.8rem; }
+    h2 { margin-top: 2rem; font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
+    code { background: var(--border); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — HCMUT Toolkit</h1>
+    <p class="meta">Effective date: December 9, 2026 &middot; Extension Manifest V3</p>
+
+    <p>
+      <strong>HCMUT Toolkit</strong> is a browser extension designed to assist HCMUT students with
+      MyBK course registration workflows, smart schedule planning, SSO session continuity, and BK-LMS
+      interface enhancements. Your privacy is respected by design: all extension data remains locally in
+      your browser and is never transmitted to any third-party server.
+    </p>
+
+    <h2>1. Data Stored Locally</h2>
+    <p>
+      All extension state is stored exclusively on your device using <code>chrome.storage.local</code>:
+    </p>
+    <ul>
+      <li>Your registration task queue (course codes, group codes, registration modes, optional OR-group links, and task status).</li>
+      <li>MyBK extension preferences (retry interval, configurable concurrency settings, active registration period ID, 4-minute keep-alive toggle, and dashboard UI theme).</li>
+      <li>BK-LMS preferences (<code>lmsAutoRedirect</code>, <code>lmsHideMyCourses</code>, <code>lmsDarkMode</code>, <code>lmsCodeFormat</code>, and <code>lmsShowAllQuestions</code>).</li>
+      <li>Cached course schedule data and a local/additive course dictionary (<code>dynamicCourseDict</code>) learned passively or synced from official MyBK course listings.</li>
+      <li>Optional HCMUT SSO credentials (<code>autoLoginUsername</code> and <code>autoLoginPassword</code>, plus a local failure-lock flag <code>autoLoginBlocked</code>) if you explicitly enter and save them in Settings for automated CAS re-login.</li>
+    </ul>
+    <p>
+      Saved credentials are never logged in diagnostic logs or console output, and optional diagnostic logs stay strictly in temporary in-memory session state (never written to disk or transmitted externally).
+    </p>
+
+    <h2>2. Direct Host Communication &amp; Scoped Page Integration</h2>
+    <p>
+      The extension communicates directly and solely with official HCMUT domains:
+    </p>
+    <ul>
+      <li><code>https://mybk.hcmut.edu.vn/*</code> — to read registration periods, course/group availability, your registration receipt, submit user-configured registration actions, and perform optional 4-minute session keep-alive checks to <code>https://mybk.hcmut.edu.vn/dkmh/home.action</code> while idle.</li>
+      <li><code>https://lms.hcmut.edu.vn/*</code> — to enhance the BK-LMS interface (dark mode, navigation, question code formatting, opt-in single-page quiz display), detect logged-out visits, and perform optional 4-minute session keep-alive checks to <code>https://lms.hcmut.edu.vn/my/courses.php</code>.</li>
+      <li><code>https://sso.hcmut.edu.vn/*</code> — solely to follow standard CAS Single Sign-On redirects or submit your optionally saved CAS credentials directly to <code>https://sso.hcmut.edu.vn/cas/login</code> when re-authenticating an expired session.</li>
+    </ul>
+    <p>
+      Content scripts run <strong>only</strong> on <code>https://lms.hcmut.edu.vn/*</code> (UI enhancements and quiz helpers) and <code>https://sso.hcmut.edu.vn/cas/login*</code> (lockout-safe foreground auto-login fallback when a <code>service</code> redirect is present). The extension performs <strong>zero script injection on <code>https://mybk.hcmut.edu.vn/*</code></strong>; all MyBK actions run solely from the background service worker and dashboard page.
+    </p>
+
+    <h2>3. Session Cookies &amp; Credential Safety</h2>
+    <p>
+      Standard browser session cookies are handled natively by Chrome for direct requests to official HCMUT hosts.
+      The extension uses minimal permissions (<code>storage</code>, <code>alarms</code>, <code>notifications</code>)
+      and never accesses, reads, stores, or transmits cookie values via any <code>chrome.cookies</code> API. Optional
+      auto-login credentials are transmitted strictly to <code>https://sso.hcmut.edu.vn/cas/login</code> over HTTPS,
+      never logged anywhere, never submitted if a CAPTCHA challenge is present, and automatically lock after a single
+      authentication failure to prevent account lockout.
+    </p>
+
+    <h2>4. Zero Third-Party Sharing or Tracking</h2>
+    <ul>
+      <li>No analytics, telemetry, crash reporting, or advertising SDKs.</li>
+      <li>No external CDNs, remote scripts, or third-party backend servers.</li>
+      <li>No sale, sharing, or transfer of user data to any third party.</li>
+    </ul>
+
+    <h2>5. Data Control &amp; Deletion</h2>
+    <p>
+      You can disable BK-LMS features or saved auto-login credentials at any time from the extension Settings tab
+      (save empty username and password fields to erase credentials immediately). You can delete all locally stored
+      extension data by clearing extension storage in browser developer tools or uninstalling the extension from Chrome.
+    </p>
+
+    <p><a href="./index.html">&larr; Back to HCMUT Toolkit Overview</a></p>
+  </main>
+</body>
+</html>
