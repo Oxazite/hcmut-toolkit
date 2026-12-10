@@ -1,4 +1,4 @@
-# HCMUT Toolkit (v2.0.1)
+# HCMUT Toolkit (v2.0.2)
 
 Chrome Manifest V3 toolkit for HCMUT students: MyBK course registration queue, smart timetable planner, dual SSO session keep-alive, and opt-in BK-LMS enhancements.
 
