@@ -52,7 +52,7 @@
 <body>
   <main>
     <h1>Privacy Policy — HCMUT Toolkit</h1>
-    <p class="meta">Effective date: December 9, 2026 &middot; Extension Manifest V3</p>
+    <p class="meta">Effective date: December 11, 2026 &middot; Extension Manifest V3</p>
 
     <p>
       <strong>HCMUT Toolkit</strong> is a browser extension designed to assist HCMUT students with
@@ -86,7 +86,7 @@
       <li><code>https://sso.hcmut.edu.vn/*</code> — solely to follow standard CAS Single Sign-On redirects or submit your optionally saved CAS credentials directly to <code>https://sso.hcmut.edu.vn/cas/login</code> when re-authenticating an expired session.</li>
     </ul>
     <p>
-      Content scripts run <strong>only</strong> on <code>https://lms.hcmut.edu.vn/*</code> (UI enhancements and quiz helpers) and <code>https://sso.hcmut.edu.vn/cas/login*</code> (lockout-safe foreground auto-login fallback when a <code>service</code> redirect is present). The extension performs <strong>zero script injection on <code>https://mybk.hcmut.edu.vn/*</code></strong>; all MyBK actions run solely from the background service worker and dashboard page.
+      Content scripts run <strong>only</strong> on <code>https://lms.hcmut.edu.vn/*</code> (UI enhancements and quiz helpers), <code>https://sso.hcmut.edu.vn/cas/login*</code> (lockout-safe foreground auto-login fallback when a <code>service</code> redirect is present), and <code>https://mybk.hcmut.edu.vn/app/login*</code> (zero-click CAS login redirect when local credentials are saved). The extension performs <strong>zero script injection on course registration pages (<code>https://mybk.hcmut.edu.vn/dkmh/*</code>)</strong>; all <code>/dkmh</code> actions run solely from the background service worker and dashboard page.
     </p>
 
     <h2>3. Session Cookies &amp; Credential Safety</h2>
